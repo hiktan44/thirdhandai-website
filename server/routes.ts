@@ -168,6 +168,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Get current user
+  app.get("/api/site-visit-context", (req, res) => {
+    res.set("Cache-Control", "private, no-store").status(req.session && !req.session.user ? 204 : 409).end();
+  });
+
   app.get("/api/user", requireAdmin, (req, res) => {
     const { id, username } = req.session.user!;
     res.json({ id, username });
