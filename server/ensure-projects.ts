@@ -120,6 +120,58 @@ export const ADDED_PROJECTS: AddedProject[] = [
       categoryEn: "Live Translation / TV",
     },
   },
+  {
+    key: "proje:postaist",
+    position: 0,
+    row: {
+      title: "Postaist",
+      titleEn: "Postaist",
+      description: "İşlemsel e-postaları API veya SMTP ile gönderin. Ajans panelinden teslimat sorunlarını, kotaları ve maliyetleri takip edin.",
+      descriptionEn: "Send transactional emails via API or SMTP. Track delivery issues, quotas and costs from the agency dashboard.",
+      link: "https://postaist.com",
+      category: "İşlemsel e-posta",
+      categoryEn: "Transactional email",
+    },
+  },
+  {
+    key: "proje:faturaist",
+    position: 1,
+    row: {
+      title: "Faturaist",
+      titleEn: "Faturaist",
+      description: "GİB e-Arşiv portalı üzerinden kontörsüz fatura kesin. Cari hesap, kasa, banka ve stok kayıtlarını tek panelden yönetin.",
+      descriptionEn: "Issue e-Archive invoices through Türkiye’s Revenue Administration portal without prepaid credits. Manage accounts, cash, banking and inventory from one dashboard.",
+      link: "https://faturaist.com",
+      category: "Ön muhasebe",
+      categoryEn: "Accounting",
+    },
+  },
+  {
+    key: "proje:tedarikist",
+    position: 2,
+    row: {
+      title: "Tedarikist",
+      titleEn: "Tedarikist",
+      description: "Satın alma taleplerini, teklifleri, e-ihaleleri, siparişleri ve sözleşmeleri aynı çalışma alanında yönetin.",
+      descriptionEn: "Manage purchase requests, quotes, electronic tenders, orders and contracts in one workspace.",
+      link: "https://tedarikist.com",
+      category: "Satın alma ve e-ihale",
+      categoryEn: "Procurement and e-tendering",
+    },
+  },
+  {
+    key: "proje:podcastyap",
+    position: 3,
+    row: {
+      title: "Podcastyap",
+      titleEn: "Podcastyap",
+      description: "Yazıları, web sayfalarını veya PDF’leri iki sesli Türkçe podcast’e dönüştürün. Senaryoyu düzenleyin ve sesleri seçin.",
+      descriptionEn: "Turn articles, web pages or PDFs into two-voice Turkish podcasts. Edit the script and choose the voices.",
+      link: "https://podcastyap.com",
+      category: "Podcast ve ses",
+      categoryEn: "Podcast and audio",
+    },
+  },
 ];
 
 // Bağlantıları karşılaştırmak için sadeleştirir (protokol, www, sondaki / ve
