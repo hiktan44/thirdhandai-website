@@ -5,9 +5,17 @@
   if (!config || location.origin !== config.siteOrigin || document.getElementById('site-visit-preference')) return;
   const choiceKey = 'site-visits:analytics-choice:v1';
   const loadClient = () => import('/.well-known/site-visits/client.mjs');
-  const read = () => { try { return localStorage.getItem(choiceKey); } catch { return null; } };
+  const withdrawnKey = choiceKey + ':withdrawn';
+  const dailyKey = 'site-sayaci:istanbul-day:v1';
+  let withdrawn = false;
+  function allowed() {
+    try {
+      if (withdrawn || sessionStorage.getItem(withdrawnKey) || privacySignal() || localStorage.getItem(choiceKey) !== 'yes') return false;
+      localStorage.setItem(choiceKey, 'yes');
+      return true;
+    } catch { return false; }
+  }
   const privacySignal = () => navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
-  const allowed = () => read() === 'yes' && !privacySignal();
   const labels = document.documentElement.lang?.startsWith('en') ? {
     title: 'Visit measurement', allow: 'Allow this site to count this browser once per day',
     detail: 'The daily identifier stays on this site. Only totals go to the reporting panel. You can change this choice here.',
@@ -61,25 +69,34 @@
       if (current !== revision || !allowed()) return;
       client = await loadClient();
       await client.recordPageVisit({ hasAnalyticsConsent: () => current === revision && allowed(),
-        isOwner: () => !localSessionAbsent() });
+        isOwner: () => localSessionAbsent() ? null : true });
     } catch { /* Blocked storage, unknown identity or an unavailable collector leaves the site usable. */ }
   }
-  async function revoke() {
+  function revoke() {
     ++revision;
     syncChoice();
-    try { (client || await loadClient()).clearVisitIdentifier(); } catch { /* Site measurement may be disabled. */ }
+    try { localStorage.removeItem(dailyKey); } catch {}
+    if (client) client.clearVisitIdentifier();
   }
   toggle.addEventListener('change', () => {
     const yes = toggle.checked && !privacySignal();
-    try { localStorage.setItem(choiceKey, yes ? 'yes' : 'no'); } catch { syncChoice(); return; }
-    if (yes) void record(); else void revoke();
+    withdrawn = !yes;
+    try {
+      if (yes) sessionStorage.removeItem(withdrawnKey);
+      else sessionStorage.setItem(withdrawnKey, 'yes');
+      localStorage.setItem(choiceKey, yes ? 'yes' : 'no');
+    } catch {
+      withdrawn = true;
+      try { localStorage.removeItem(choiceKey); } catch {}
+    }
+    if (allowed()) void record(); else revoke();
   });
   window.addEventListener('storage', event => {
     if (event.key !== choiceKey && event.key !== null) {
       if (config.sessionKeys?.split(',').includes(event.key) || (config.supabase === 'true' && event.key.startsWith('sb-'))) void record();
       return;
     }
-    if (allowed()) void record(); else void revoke();
+    if (allowed()) void record(); else revoke();
   });
   window.addEventListener('pageshow', record);
   window.addEventListener('pagehide', () => { ++revision; });
