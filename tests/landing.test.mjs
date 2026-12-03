@@ -100,4 +100,11 @@ test("landing.html: form ve liste sitenin kendi adreslerine bağlı, gömülü g
     assert.ok(html.includes(link), link);
   }
   assert.ok(html.length < 300_000, "ana sayfa dosyası hafif kalmalı");
+  // Açılış home düzenidir; yalnızca Uygulamalarımız bölümünde kategori filtresi ve tam liste vardır.
+  assert.match(html, /location\.hash\.replace\("#\/",""\)\|\|"home"/);
+  assert.match(html, /id="h-chips"/);
+  assert.match(html, /id="h-q"/);
+  assert.match(html, /id="feat"/);
+  assert.match(html, /data-p="home"/);
+  assert.match(html, /data-p="uygulamalar"/);
 });
